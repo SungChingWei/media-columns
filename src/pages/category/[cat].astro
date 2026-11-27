@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+import { CATEGORIES, u } from '../../config';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { cat: c.slug }, props: { label: c.label } }));
+}
+const { cat } = Astro.params;
+const { label } = Astro.props;
+const posts = (await getCollection('articles', (p) => p.data.category === label)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+<Base title={`${label}文章`} description={`${label}相關的已發表文章`}>
+  <div class="wrap">
+    <div class="page-title"><h1>{label}文章</h1></div>
+    <div class="filters">
+      <a href={u('/articles')}>全部</a>
+      {CATEGORIES.map((c) => <a href={u(`/category/${c.slug}`)} class:list={[{ on: c.slug === cat }]}>{c.label}</a>)}
+    </div>
+    <div class="grid">{posts.map((p) => <div><ArticleCard post={p} /></div>)}</div>
+    {posts.length === 0 && <p class="empty">這個分類還沒有文章。</p>}
+  </div>
+</Base>

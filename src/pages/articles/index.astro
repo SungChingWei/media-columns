@@ -2,33 +2,18 @@
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
+import { CATEGORIES, u } from '../../config';
 
 const all = (await getCollection('articles')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const outlets = [...new Set(all.map((p) => p.data.outlet))];
 ---
-<Base title="文章" description="所有已發表的專欄文章">
+<Base title="全部文章" description="所有已發表的專欄文章">
   <div class="wrap">
-    <div class="page-title"><h1>文章</h1></div>
-    {outlets.length > 1 && (
-      <div class="filters">
-        <button class="on" data-filter="all">全部</button>
-        {outlets.map((o) => <button data-filter={o}>{o}</button>)}
-      </div>
-    )}
-    <div class="grid">
-      {all.map((p) => <div data-outlet={p.data.outlet}><ArticleCard post={p} /></div>)}
+    <div class="page-title"><h1>全部文章</h1></div>
+    <div class="filters">
+      <a class="on" href={u('/articles')}>全部</a>
+      {CATEGORIES.map((c) => <a href={u(`/category/${c.slug}`)}>{c.label}</a>)}
     </div>
+    <div class="grid">{all.map((p) => <div><ArticleCard post={p} /></div>)}</div>
     {all.length === 0 && <p class="empty">還沒有文章。</p>}
   </div>
 </Base>
-<script>
-  const btns = document.querySelectorAll<HTMLElement>('[data-filter]');
-  const items = document.querySelectorAll<HTMLElement>('[data-outlet]');
-  btns.forEach((b) =>
-    b.addEventListener('click', () => {
-      const f = b.dataset.filter;
-      btns.forEach((x) => x.classList.toggle('on', x === b));
-      items.forEach((i) => { i.hidden = f !== 'all' && i.dataset.outlet !== f; });
-    })
-  );
-</script>

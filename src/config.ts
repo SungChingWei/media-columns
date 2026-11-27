@@ -14,3 +14,8 @@ export function ytId(input: string): string {
 
 export const fmt = (d: Date) =>
   d.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+
+export const CATEGORIES = [
+  { slug: 'education', label: '教育' },
+  { slug: 'current', label: '時事' },
+] as const;

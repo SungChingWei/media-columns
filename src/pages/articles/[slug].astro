@@ -15,6 +15,7 @@ const d = post.data;
 <Base title={d.title} description={d.summary} image={d.cover} type="article">
   <article class="article">
     <div class="meta">
+      <span class="tag">{d.category}</span>
       <span class="tag">{d.outlet}</span>
       <span>{fmt(d.date)}</span>
       {d.tags.map((t) => <span class="tag">#{t}</span>)}
@@ -31,6 +32,12 @@ const d = post.data;
       <section class="block">
         <div class="sec-head"><h2>影片</h2></div>
         <YouTube id={d.videoId} title={d.title} />
+      </section>
+    )}
+    {d.clipIds.length > 0 && (
+      <section class="block">
+        <div class="sec-head"><h2>短影片</h2></div>
+        <div class="vgrid">{d.clipIds.map((s) => <div><YouTube id={s} title={d.title} /></div>)}</div>
       </section>
     )}
     {d.shortIds.length > 0 && (

@@ -10,6 +10,7 @@ const featured = all.filter((p) => p.data.featured);
 const picks = (featured.length ? featured : all).slice(0, 3);
 const videos = all.filter((p) => p.data.videoId).slice(0, 3);
 const shorts = all.flatMap((p) => p.data.shortIds.map((id) => ({ id, post: p }))).slice(0, 10);
+const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).slice(0, 3);
 ---
 <Base>
   <div class="wrap">
@@ -18,9 +19,11 @@ const shorts = all.flatMap((p) => p.data.shortIds.map((id) => ({ id, post: p }))
       <h1>{SITE.title}</h1>
       <p>{SITE.tagline}</p>
       <div class="btns">
-        <a class="btn" href={u('/articles')}>閱讀文章</a>
+        <a class="btn" href={u('/category/education')}>教育文章</a>
+        <a class="btn" href={u('/category/current')}>時事文章</a>
         <a class="btn ghost" href={u('/videos')}>看影片</a>
         <a class="btn ghost" href={u('/shorts')}>看短影音</a>
+        <a class="btn ghost" href={u('/clips')}>看短影片</a>
       </div>
     </section>
 
@@ -52,6 +55,20 @@ const shorts = all.flatMap((p) => p.data.shortIds.map((id) => ({ id, post: p }))
           {shorts.map((s) => (
             <div>
               <YouTube id={s.id} short title={s.post.data.title} />
+              <div class="cap"><a href={u(`/articles/${s.post.slug}`)}>{s.post.data.title}</a></div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {clips.length > 0 && (
+      <section class="block">
+        <div class="sec-head"><h2>短影片</h2><a href={u('/clips')}>更多 →</a></div>
+        <div class="vgrid">
+          {clips.map((s) => (
+            <div>
+              <YouTube id={s.id} title={s.post.data.title} />
               <div class="cap"><a href={u(`/articles/${s.post.slug}`)}>{s.post.data.title}</a></div>
             </div>
           ))}

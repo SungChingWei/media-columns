@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import YouTube from '../components/YouTube.astro';
+import { getCollection } from 'astro:content';
+import { u, fmt } from '../config';
+
+const clips = (await getCollection('articles'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p })));
+---
+<Base title="短影片" description="精華短影片">
+  <div class="wrap">
+    <div class="page-title"><h1>短影片</h1></div>
+    <div class="vgrid">
+      {clips.map((s) => (
+        <div>
+          <YouTube id={s.id} title={s.post.data.title} />
+          <div class="cap">
+            <a href={u(`/articles/${s.post.slug}`)}><strong>{s.post.data.title}</strong></a><br />
+            <span class="meta">{s.post.data.category}・{fmt(s.post.data.date)}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+    {clips.length === 0 && <p class="empty">還沒有短影片。</p>}
+  </div>
+</Base>
