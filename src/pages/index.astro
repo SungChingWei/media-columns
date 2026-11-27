@@ -15,15 +15,20 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
 <Base>
   <div class="wrap">
     <section class="hero">
-      <span class="eyebrow">ARTICLES · VIDEOS · SHORTS</span>
-      <h1>{SITE.title}</h1>
-      <p>{SITE.tagline}</p>
-      <div class="btns">
-        <a class="btn" href={u('/category/education')}>教育文章</a>
-        <a class="btn" href={u('/category/current')}>時事文章</a>
-        <a class="btn ghost" href={u('/videos')}>看影片</a>
-        <a class="btn ghost" href={u('/shorts')}>看短影音</a>
-        <a class="btn ghost" href={u('/clips')}>看短影片</a>
+      <div class="hero-grid">
+        <img class="hero-photo" src={u('/hero.jpg')} alt={SITE.title} onerror="this.style.display='none'" />
+        <div class="hero-text">
+          <span class="eyebrow">ARTICLES · VIDEOS · SHORTS</span>
+          <h1>{SITE.title}</h1>
+          <p>{SITE.tagline}</p>
+          <div class="btns">
+            <a class="btn" href={u('/category/education')}>教育文章</a>
+            <a class="btn" href={u('/category/current')}>時事文章</a>
+            <a class="btn ghost" href={u('/videos')}>看影片</a>
+            <a class="btn ghost" href={u('/shorts')}>看短影音</a>
+            <a class="btn ghost" href={u('/clips')}>看短影片</a>
+          </div>
+        </div>
       </div>
     </section>
 
