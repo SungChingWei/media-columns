@@ -1,0 +1,20 @@
+---
+import { u, fmt } from '../config';
+const { post } = Astro.props;
+const d = post.data;
+---
+<a class="card" href={u(`/articles/${post.slug}`)}>
+  <div class="cover">
+    {d.cover ? <img src={d.cover} alt="" loading="lazy" /> : <span>{d.outlet}</span>}
+  </div>
+  <div class="card-body">
+    <div class="meta">
+      <span class="tag">{d.outlet}</span>
+      <span>{fmt(d.date)}</span>
+      {d.videoId && <span class="tag hot">▶ 影片</span>}
+      {d.shortIds.length > 0 && <span class="tag hot">短影音</span>}
+    </div>
+    <h3>{d.title}</h3>
+    <p>{d.summary}</p>
+  </div>
+</a>

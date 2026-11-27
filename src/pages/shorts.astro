@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import YouTube from '../components/YouTube.astro';
+import { getCollection } from 'astro:content';
+import { u } from '../config';
+
+const shorts = (await getCollection('articles'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .flatMap((p) => p.data.shortIds.map((id) => ({ id, post: p })));
+---
+<Base title="短影音" description="短影音與短影片">
+  <div class="wrap">
+    <div class="page-title"><h1>短影音</h1></div>
+    <div class="shorts-grid">
+      {shorts.map((s) => (
+        <div>
+          <YouTube id={s.id} short title={s.post.data.title} />
+          <div class="cap"><a href={u(`/articles/${s.post.slug}`)}>{s.post.data.title}</a></div>
+        </div>
+      ))}
+    </div>
+    {shorts.length === 0 && <p class="empty">還沒有短影音。</p>}
+  </div>
+</Base>

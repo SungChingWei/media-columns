@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import YouTube from '../../components/YouTube.astro';
+import { getCollection } from 'astro:content';
+import { fmt } from '../../config';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('articles');
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await post.render();
+const d = post.data;
+---
+<Base title={d.title} description={d.summary} image={d.cover} type="article">
+  <article class="article">
+    <div class="meta">
+      <span class="tag">{d.outlet}</span>
+      <span>{fmt(d.date)}</span>
+      {d.tags.map((t) => <span class="tag">#{t}</span>)}
+    </div>
+    <h1>{d.title}</h1>
+    <p class="lead">{d.summary}</p>
+    {d.cover && <img class="hero-img" src={d.cover} alt="" />}
+    {d.originalUrl && (
+      <div class="origin">原刊登於 {d.outlet}：<a href={d.originalUrl} target="_blank" rel="noopener">閱讀原文連結 ↗</a></div>
+    )}
+    <div class="prose"><Content /></div>
+
+    {d.videoId && (
+      <section class="block">
+        <div class="sec-head"><h2>影片</h2></div>
+        <YouTube id={d.videoId} title={d.title} />
+      </section>
+    )}
+    {d.shortIds.length > 0 && (
+      <section class="block">
+        <div class="sec-head"><h2>短影音</h2></div>
+        <div class="shorts-row">{d.shortIds.map((s) => <div><YouTube id={s} short title={d.title} /></div>)}</div>
+      </section>
+    )}
+  </article>
+</Base>

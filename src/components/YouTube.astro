@@ -1,0 +1,21 @@
+---
+import { ytId } from '../config';
+const { id, short = false, title = '播放影片' } = Astro.props;
+const vid = ytId(id);
+---
+<div class:list={['yt', short ? 'yt-short' : 'yt-wide']} data-id={vid}>
+  <img src={`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} alt="" loading="lazy" />
+  <button type="button" aria-label={title}>▶</button>
+</div>
+<script>
+  document.addEventListener('click', (e) => {
+    const el = (e.target as HTMLElement).closest('.yt') as HTMLElement | null;
+    if (!el || el.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&rel=0&playsinline=1`;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.title = 'YouTube';
+    el.replaceChildren(f);
+  });
+</script>

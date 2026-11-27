@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import YouTube from '../components/YouTube.astro';
+import { getCollection } from 'astro:content';
+import { SITE, u } from '../config';
+
+const all = (await getCollection('articles')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featured = all.filter((p) => p.data.featured);
+const picks = (featured.length ? featured : all).slice(0, 3);
+const videos = all.filter((p) => p.data.videoId).slice(0, 3);
+const shorts = all.flatMap((p) => p.data.shortIds.map((id) => ({ id, post: p }))).slice(0, 10);
+---
+<Base>
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">ARTICLES · VIDEOS · SHORTS</span>
+      <h1>{SITE.title}</h1>
+      <p>{SITE.tagline}</p>
+      <div class="btns">
+        <a class="btn" href={u('/articles')}>閱讀文章</a>
+        <a class="btn ghost" href={u('/videos')}>看影片</a>
+        <a class="btn ghost" href={u('/shorts')}>看短影音</a>
+      </div>
+    </section>
+
+    {picks.length > 0 && (
+      <section class="block">
+        <div class="sec-head"><h2>精選文章</h2><a href={u('/articles')}>全部文章 →</a></div>
+        <div class="grid">{picks.map((p) => <div><ArticleCard post={p} /></div>)}</div>
+      </section>
+    )}
+
+    {videos.length > 0 && (
+      <section class="block">
+        <div class="sec-head"><h2>最新影片</h2><a href={u('/videos')}>更多影片 →</a></div>
+        <div class="vgrid">
+          {videos.map((p) => (
+            <div>
+              <YouTube id={p.data.videoId} title={p.data.title} />
+              <div class="cap"><a href={u(`/articles/${p.slug}`)}>{p.data.title}</a></div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {shorts.length > 0 && (
+      <section class="block">
+        <div class="sec-head"><h2>短影音</h2><a href={u('/shorts')}>更多 →</a></div>
+        <div class="shorts-row">
+          {shorts.map((s) => (
+            <div>
+              <YouTube id={s.id} short title={s.post.data.title} />
+              <div class="cap"><a href={u(`/articles/${s.post.slug}`)}>{s.post.data.title}</a></div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Base>
