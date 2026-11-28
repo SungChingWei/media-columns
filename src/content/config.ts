@@ -13,6 +13,7 @@ const articles = defineCollection({
     featured: z.boolean().nullish().transform((v) => v ?? false),
     tags: z.array(z.string()).nullish().transform((v) => v ?? []),
     videoId: z.string().optional(),
+    audioUrl: z.string().optional(),
     shortIds: z.array(z.string()).nullish().transform((v) => v ?? []),
     clipIds: z.array(z.string()).nullish().transform((v) => v ?? []),
   }),

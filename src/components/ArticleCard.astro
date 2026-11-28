@@ -13,6 +13,7 @@ const d = post.data;
       <span>{d.outlet}</span>
       <span>{fmt(d.date)}</span>
       {d.videoId && <span class="tag hot">▶ 影片</span>}
+      {d.audioUrl && <span class="tag hot">語音</span>}
       {d.shortIds.length > 0 && <span class="tag hot">短影音</span>}
       {d.clipIds.length > 0 && <span class="tag hot">短影片</span>}
     </div>

@@ -1,0 +1,34 @@
+---
+import YouTube from './YouTube.astro';
+const { url } = Astro.props;
+const raw = (url || '').trim();
+let kind = 'link';
+let src = raw;
+let height = 152;
+if (/\.(mp3|m4a|wav|ogg|aac)(\?.*)?$/i.test(raw)) {
+  kind = 'file';
+} else if (/open\.spotify\.com\//.test(raw)) {
+  kind = 'iframe';
+  src = raw.split('?')[0];
+  if (!src.includes('/embed/')) src = src.replace('open.spotify.com/', 'open.spotify.com/embed/');
+} else if (/podcasts\.apple\.com\//.test(raw)) {
+  kind = 'iframe';
+  src = raw.replace('//podcasts.apple.com/', '//embed.podcasts.apple.com/');
+  height = 175;
+} else if (/soundcloud\.com\//.test(raw)) {
+  kind = 'iframe';
+  src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(raw)}&color=%230E6F7B&auto_play=false`;
+  height = 166;
+} else if (/youtu\.be\/|youtube\.com\//.test(raw)) {
+  kind = 'youtube';
+}
+---
+<div class="audio-box">
+  {kind === 'file' && <audio controls preload="none" src={src}></audio>}
+  {kind === 'iframe' && (
+    <iframe src={src} height={height} loading="lazy" title="語音"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen"></iframe>
+  )}
+  {kind === 'youtube' && <YouTube id={raw} title="語音" />}
+  {kind === 'link' && <a class="btn" href={raw} target="_blank" rel="noopener">收聽語音 ↗</a>}
+</div>

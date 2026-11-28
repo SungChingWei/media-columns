@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
+import AudioPlayer from '../../components/AudioPlayer.astro';
 import { getCollection } from 'astro:content';
 import { fmt } from '../../config';
 
@@ -32,6 +33,12 @@ const d = post.data;
       <section class="block">
         <div class="sec-head"><h2>影片</h2></div>
         <YouTube id={d.videoId} title={d.title} />
+      </section>
+    )}
+    {d.audioUrl && (
+      <section class="block">
+        <div class="sec-head"><h2>語音</h2></div>
+        <AudioPlayer url={d.audioUrl} />
       </section>
     )}
     {d.clipIds.length > 0 && (
