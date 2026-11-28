@@ -4,11 +4,9 @@ import ArticleCard from '../components/ArticleCard.astro';
 import YouTube from '../components/YouTube.astro';
 import AudioPlayer from '../components/AudioPlayer.astro';
 import { getCollection } from 'astro:content';
-import { SITE, u } from '../config';
+import { SITE, u, CATEGORIES } from '../config';
 
 const all = (await getCollection('articles')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const featured = all.filter((p) => p.data.featured);
-const picks = (featured.length ? featured : all).slice(0, 3);
 const videos = all.filter((p) => p.data.videoId).slice(0, 3);
 const shorts = all.flatMap((p) => p.data.shortIds.map((id) => ({ id, post: p }))).slice(0, 10);
 const audios = all.filter((p) => p.data.audioUrl).slice(0, 3);
@@ -35,12 +33,17 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
       </div>
     </section>
 
-    {picks.length > 0 && (
-      <section class="block">
-        <div class="sec-head"><h2>精選文章</h2><a href={u('/articles')}>全部文章 →</a></div>
-        <div class="grid">{picks.map((p) => <div><ArticleCard post={p} /></div>)}</div>
-      </section>
-    )}
+    <section class="block">
+      <div class="sec-head"><h2 id="art-title">全部文章</h2></div>
+      <div class="filters">
+        <button class="on" data-filter="all">全部</button>
+        {CATEGORIES.map((c) => <button data-filter={c.label}>{c.label}</button>)}
+      </div>
+      <div class="grid">
+        {all.map((p) => <div data-cat={p.data.category}><ArticleCard post={p} /></div>)}
+      </div>
+      {all.length === 0 && <p class="empty">還沒有文章。</p>}
+    </section>
 
     {videos.length > 0 && (
       <section class="block">
@@ -99,3 +102,17 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
     )}
   </div>
 </Base>
+
+<script>
+  const btns = document.querySelectorAll<HTMLElement>('.filters [data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-cat]');
+  const title = document.getElementById('art-title');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      btns.forEach((x) => x.classList.toggle('on', x === b));
+      items.forEach((i) => { i.hidden = f !== 'all' && i.dataset.cat !== f; });
+      if (title) title.textContent = f === 'all' ? '全部文章' : `${f}文章`;
+    })
+  );
+</script>
