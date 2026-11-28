@@ -31,7 +31,7 @@ const d = post.data;
 
     {d.videoId && (
       <section class="block">
-        <div class="sec-head"><h2>影片</h2></div>
+        <div class="sec-head"><h2>簡報</h2></div>
         <YouTube id={d.videoId} title={d.title} />
       </section>
     )}
@@ -43,13 +43,13 @@ const d = post.data;
     )}
     {d.clipIds.length > 0 && (
       <section class="block">
-        <div class="sec-head"><h2>短影片</h2></div>
+        <div class="sec-head"><h2>10"短片</h2></div>
         <div class="vgrid">{d.clipIds.map((s) => <div><YouTube id={s} title={d.title} /></div>)}</div>
       </section>
     )}
     {d.shortIds.length > 0 && (
       <section class="block">
-        <div class="sec-head"><h2>短影音</h2></div>
+        <div class="sec-head"><h2>60"短片</h2></div>
         <div class="shorts-row">{d.shortIds.map((s) => <div><YouTube id={s} short title={d.title} /></div>)}</div>
       </section>
     )}

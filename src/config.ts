@@ -1,7 +1,7 @@
 export const SITE = {
   title: '瑋話直說的媒體專欄',
-  tagline: '已發表的文章、影片與短影音，都收在這裡。',
-  description: '收錄在各媒體發表的專欄文章，並附上對應的 YouTube 影片與短影音。',
+  tagline: '已發表的文章、簡報、語音與短片，都收在這裡。',
+  description: '收錄在各媒體發表的專欄文章，並附上對應的簡報、語音與短片。',
 };
 
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');

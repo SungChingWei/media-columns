@@ -8,9 +8,9 @@ const videos = (await getCollection('articles'))
   .filter((p) => p.data.videoId)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-<Base title="影片" description="文章對應的 YouTube 影片">
+<Base title="簡報" description="文章對應的簡報">
   <div class="wrap">
-    <div class="page-title"><h1>影片</h1></div>
+    <div class="page-title"><h1>簡報</h1></div>
     <div class="vgrid">
       {videos.map((p) => (
         <div>
@@ -22,6 +22,6 @@ const videos = (await getCollection('articles'))
         </div>
       ))}
     </div>
-    {videos.length === 0 && <p class="empty">還沒有影片。</p>}
+    {videos.length === 0 && <p class="empty">還沒有簡報。</p>}
   </div>
 </Base>

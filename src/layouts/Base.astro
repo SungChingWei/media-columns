@@ -8,7 +8,7 @@ const fullTitle = title ? `${title}｜${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 const path = Astro.url.pathname;
-const nav = [['教育文章', '/category/education'], ['時事文章', '/category/current'], ['影片', '/videos'], ['語音', '/audio'], ['短影音', '/shorts'], ['短影片', '/clips']];
+const nav = [['教育文章', '/category/education'], ['時事文章', '/category/current'], ['簡報', '/videos'], ['語音', '/audio'], ['60"短片', '/shorts'], ['10"短片', '/clips']];
 ---
 <!doctype html>
 <html lang="zh-Hant">

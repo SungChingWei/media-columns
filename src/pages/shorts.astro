@@ -8,9 +8,9 @@ const shorts = (await getCollection('articles'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .flatMap((p) => p.data.shortIds.map((id) => ({ id, post: p })));
 ---
-<Base title="短影音" description="短影音與短影片">
+<Base title={'60"短片'} description="60 秒短片">
   <div class="wrap">
-    <div class="page-title"><h1>短影音</h1></div>
+    <div class="page-title"><h1>60"短片</h1></div>
     <div class="shorts-grid">
       {shorts.map((s) => (
         <div>
@@ -19,6 +19,6 @@ const shorts = (await getCollection('articles'))
         </div>
       ))}
     </div>
-    {shorts.length === 0 && <p class="empty">還沒有短影音。</p>}
+    {shorts.length === 0 && <p class="empty">還沒有60"短片。</p>}
   </div>
 </Base>

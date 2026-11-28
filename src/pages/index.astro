@@ -26,10 +26,10 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
           <div class="btns">
             <a class="btn" href={u('/category/education')}>教育文章</a>
             <a class="btn" href={u('/category/current')}>時事文章</a>
-            <a class="btn ghost" href={u('/videos')}>看影片</a>
+            <a class="btn ghost" href={u('/videos')}>看簡報</a>
             <a class="btn ghost" href={u('/audio')}>聽語音</a>
-            <a class="btn ghost" href={u('/shorts')}>看短影音</a>
-            <a class="btn ghost" href={u('/clips')}>看短影片</a>
+            <a class="btn ghost" href={u('/shorts')}>60"短片</a>
+            <a class="btn ghost" href={u('/clips')}>10"短片</a>
           </div>
         </div>
       </div>
@@ -44,7 +44,7 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
 
     {videos.length > 0 && (
       <section class="block">
-        <div class="sec-head"><h2>最新影片</h2><a href={u('/videos')}>更多影片 →</a></div>
+        <div class="sec-head"><h2>最新簡報</h2><a href={u('/videos')}>更多簡報 →</a></div>
         <div class="vgrid">
           {videos.map((p) => (
             <div>
@@ -72,7 +72,7 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
 
     {shorts.length > 0 && (
       <section class="block">
-        <div class="sec-head"><h2>短影音</h2><a href={u('/shorts')}>更多 →</a></div>
+        <div class="sec-head"><h2>60"短片</h2><a href={u('/shorts')}>更多 →</a></div>
         <div class="shorts-row">
           {shorts.map((s) => (
             <div>
@@ -86,7 +86,7 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
 
     {clips.length > 0 && (
       <section class="block">
-        <div class="sec-head"><h2>短影片</h2><a href={u('/clips')}>更多 →</a></div>
+        <div class="sec-head"><h2>10"短片</h2><a href={u('/clips')}>更多 →</a></div>
         <div class="vgrid">
           {clips.map((s) => (
             <div>
