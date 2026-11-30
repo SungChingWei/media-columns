@@ -97,3 +97,6 @@ button.btn{font:inherit;cursor:pointer}
 @keyframes more-bounce{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
 @keyframes more-pulse{0%{box-shadow:0 0 0 0 rgba(178,58,94,.55)}70%{box-shadow:0 0 0 18px rgba(178,58,94,0)}100%{box-shadow:0 0 0 0 rgba(178,58,94,0)}}
 @media (prefers-reduced-motion:reduce){.more-btn,.more-btn .arrow{animation:none}}
+.filters-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.filters-row .filters{margin:12px 0 24px}
+.filters-row .more-btn{margin:12px 0 24px 0;margin-left:auto;padding:10px 26px;font-size:1rem}
