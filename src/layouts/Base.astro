@@ -8,7 +8,7 @@ const fullTitle = title ? `${title}｜${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 const path = Astro.url.pathname;
-const nav = [['教育文章', '/category/education'], ['時事文章', '/category/current'], ['看簡報', '/videos'], ['聽語音', '/audio'], ['60"短片', '/shorts'], ['10"短片', '/clips']];
+const nav = [['教育文章', '/category/education'], ['時事文章', '/category/current'], ['看簡報', '/videos'], ['聽語音', '/audio'], ['60"短片', '/shorts'], ['10"短片', '/clips'], ['文章列表', '/list']];
 ---
 <!doctype html>
 <html lang="zh-Hant">
@@ -37,7 +37,14 @@ const nav = [['教育文章', '/category/education'], ['時事文章', '/categor
     <div class="wrap bar">
       <a class="brand" href={u('/')}>{SITE.title}</a>
       <nav>
-        {nav.map(([t, h]) => <a href={u(h)} class:list={[{ on: path.startsWith(u(h)) }]}>{t}</a>)}
+        {nav.map(([t, h]) => (
+          <a href={u(h)} class:list={[{ on: path.startsWith(u(h)) }]}>
+            {h === '/list' && (
+              <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+            )}
+            {t}
+          </a>
+        ))}
       </nav>
     </div>
   </header>

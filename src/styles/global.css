@@ -107,3 +107,5 @@ button.btn{font:inherit;cursor:pointer}
 .list-thumb{width:56px;height:56px;flex:none;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem}
 .list-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .list-line{line-height:1.5;min-width:0}
+nav a{display:inline-flex;align-items:center;gap:6px}
+.nav-icon{flex:none}
