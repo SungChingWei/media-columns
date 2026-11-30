@@ -99,3 +99,11 @@ button.btn{font:inherit;cursor:pointer}
 .meta a.tag:hover{text-decoration:none;filter:brightness(1.12);transform:translateY(-1px)}
 .more-link{background:none;border:0;padding:0;margin:12px 0 24px;margin-left:auto;color:var(--primary);font:inherit;cursor:pointer}
 .more-link:hover{text-decoration:underline}
+.btn.with-icon{display:inline-flex;align-items:center;gap:8px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:12px}
+.list-row{display:flex;align-items:center;gap:16px;padding:12px 20px;border-top:1px solid var(--line);color:var(--text)}
+.list-row:first-child{border-top:0}
+.list-row:hover{background:var(--tint);text-decoration:none}
+.list-thumb{width:56px;height:56px;flex:none;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem}
+.list-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.list-line{line-height:1.5;min-width:0}

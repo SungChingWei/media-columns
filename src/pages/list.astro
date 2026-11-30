@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { u, byOrder } from '../config';
+
+const all = (await getCollection('articles')).sort(byOrder);
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+---
+<Base title="文章列表" description="所有已發表文章的列表，點選即可閱讀">
+  <div class="wrap">
+    <div class="page-title"><h1>文章列表</h1></div>
+    <div class="list">
+      {all.map((p) => (
+        <a class="list-row" href={u(`/articles/${p.slug}`)}>
+          <span class="list-thumb">
+            {p.data.cover ? <img src={p.data.cover} alt="" loading="lazy" /> : <span>{p.data.outlet.slice(0, 2)}</span>}
+          </span>
+          <span class="list-line">{iso(p.data.date)}｜{p.data.outlet}｜{p.data.title}</span>
+        </a>
+      ))}
+    </div>
+    {all.length === 0 && <p class="empty">還沒有文章。</p>}
+  </div>
+</Base>
