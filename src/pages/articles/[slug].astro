@@ -23,12 +23,9 @@ const d = post.data;
     </div>
     <h1>{d.title}</h1>
     <p class="lead">{d.summary}</p>
-    {d.cover && <img class="hero-img" src={d.cover} alt="" />}
     {d.originalUrl && (
       <div class="origin">原刊登於 {d.outlet}：<a href={d.originalUrl} target="_blank" rel="noopener">閱讀原文連結 ↗</a></div>
     )}
-    <div class="prose"><Content /></div>
-
     {d.videoId && (
       <section class="block">
         <div class="sec-head"><h2>簡報</h2></div>
@@ -53,5 +50,9 @@ const d = post.data;
         <div class="shorts-row">{d.shortIds.map((s) => <div><YouTube id={s} short title={d.title} /></div>)}</div>
       </section>
     )}
+    <section class="block">
+      <div class="sec-head"><h2>文章全文</h2></div>
+      <div class="prose"><Content /></div>
+    </section>
   </article>
 </Base>
