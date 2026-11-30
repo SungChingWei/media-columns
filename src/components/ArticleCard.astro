@@ -1,9 +1,12 @@
 ---
-import { u, fmt } from '../config';
+import { u, fmt, ytId } from '../config';
 const { post } = Astro.props;
 const d = post.data;
+const href = u(`/articles/${post.slug}`);
+const watch = (x: string) => `https://www.youtube.com/watch?v=${ytId(x)}`;
+const short = (x: string) => `https://www.youtube.com/shorts/${ytId(x)}`;
 ---
-<a class="card" href={u(`/articles/${post.slug}`)}>
+<article class="card">
   <div class="cover">
     {d.cover ? <img src={d.cover} alt="" loading="lazy" /> : <span>{d.outlet}</span>}
   </div>
@@ -12,12 +15,12 @@ const d = post.data;
       <span class="tag">{d.category}</span>
       <span>{d.outlet}</span>
       <span>{fmt(d.date)}</span>
-      {d.videoId && <span class="tag hot">▶ 簡報</span>}
-      {d.audioUrl && <span class="tag hot">語音</span>}
-      {d.shortIds.length > 0 && <span class="tag hot">60"短片</span>}
-      {d.clipIds.length > 0 && <span class="tag hot">10"短片</span>}
+      {d.videoId && <a class="tag hot" href={watch(d.videoId)} target="_blank" rel="noopener" title="在 YouTube 觀看">▶ 簡報</a>}
+      {d.audioUrl && <a class="tag hot" href={d.audioUrl} target="_blank" rel="noopener" title="收聽語音">語音</a>}
+      {d.shortIds.length > 0 && <a class="tag hot" href={short(d.shortIds[0])} target="_blank" rel="noopener" title="在 YouTube 觀看">60"短片</a>}
+      {d.clipIds.length > 0 && <a class="tag hot" href={watch(d.clipIds[0])} target="_blank" rel="noopener" title="在 YouTube 觀看">10"短片</a>}
     </div>
-    <h3>{d.title}</h3>
+    <h3><a class="card-link" href={href}>{d.title}</a></h3>
     <p>{d.summary}</p>
   </div>
-</a>
+</article>

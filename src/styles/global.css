@@ -100,3 +100,9 @@ button.btn{font:inherit;cursor:pointer}
 .filters-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .filters-row .filters{margin:12px 0 24px}
 .filters-row .more-btn{margin:12px 0 24px 0;margin-left:auto;padding:10px 26px;font-size:1rem}
+.card{position:relative}
+.card-link{color:inherit}
+.card-link:hover{text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;z-index:1}
+.meta a.tag{position:relative;z-index:2;cursor:pointer}
+.meta a.tag:hover{text-decoration:none;filter:brightness(1.12);transform:translateY(-1px)}
