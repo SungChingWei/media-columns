@@ -40,10 +40,7 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
         <button class="on" data-filter="all">全部</button>
         {CATEGORIES.map((c) => <button data-filter={c.label}>{c.label}</button>)}
       </div>
-        <button id="more" class="more-btn" type="button" hidden={all.length <= 6}>
-          <span>更多文章....</span>
-          <svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6 6-6"/><path d="M6 13l6 6 6-6"/></svg>
-        </button>
+        <button id="more" class="more-link" type="button" hidden={all.length <= 6}>更多文章 →</button>
       </div>
       <div class="grid">
         {all.map((p, i) => <div data-cat={p.data.category} hidden={i >= 6}><ArticleCard post={p} /></div>)}
@@ -129,10 +126,9 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
   btns.forEach((b) =>
     b.addEventListener('click', () => {
       filter = b.dataset.filter || 'all';
-      shown = PAGE;
       btns.forEach((x) => x.classList.toggle('on', x === b));
       render();
     })
   );
-  more?.addEventListener('click', () => { shown += PAGE; render(); });
+  more?.addEventListener('click', () => { shown = Infinity; render(); });
 </script>
