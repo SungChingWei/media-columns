@@ -43,7 +43,10 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
         {all.map((p, i) => <div data-cat={p.data.category} hidden={i >= 9}><ArticleCard post={p} /></div>)}
       </div>
       {all.length === 0 && <p class="empty">還沒有文章。</p>}
-      <div class="more-wrap"><button id="more" class="btn ghost" type="button" hidden={all.length <= 9}>看更多</button></div>
+      <div class="more-wrap"><button id="more" class="more-btn" type="button" hidden={all.length <= 9}>
+          <span>更多文章....</span>
+          <svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6 6-6"/><path d="M6 13l6 6 6-6"/></svg>
+        </button></div>
     </section>
 
     {videos.length > 0 && (
