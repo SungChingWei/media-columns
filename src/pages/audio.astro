@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import AudioPlayer from '../components/AudioPlayer.astro';
 import { getCollection } from 'astro:content';
-import { u, fmt } from '../config';
+import { u, fmt, byOrder } from '../config';
 
 const audios = (await getCollection('articles'))
   .filter((p) => p.data.audioUrl)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  .sort(byOrder);
 ---
 <Base title="語音" description="文章對應的語音內容">
   <div class="wrap">

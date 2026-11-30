@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import YouTube from '../components/YouTube.astro';
 import { getCollection } from 'astro:content';
-import { u } from '../config';
+import { u, byOrder } from '../config';
 
 const shorts = (await getCollection('articles'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .sort(byOrder)
   .flatMap((p) => p.data.shortIds.map((id) => ({ id, post: p })));
 ---
 <Base title={'60"短片'} description="60 秒短片">

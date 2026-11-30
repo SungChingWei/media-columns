@@ -88,3 +88,5 @@ nav a{font-size:.9rem}
 @media (max-width:700px){.hero-grid{flex-direction:column;align-items:flex-start;gap:24px}.hero-photo{width:170px;height:auto}}
 .audio-box iframe{width:100%;border:0;border-radius:12px;display:block}
 .audio-box audio{width:100%;display:block}
+.more-wrap{text-align:center;margin-top:28px}
+button.btn{font:inherit;cursor:pointer}

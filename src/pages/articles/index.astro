@@ -2,9 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
-import { CATEGORIES, u } from '../../config';
+import { CATEGORIES, u, byOrder } from '../../config';
 
-const all = (await getCollection('articles')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const all = (await getCollection('articles')).sort(byOrder);
 ---
 <Base title="全部文章" description="所有已發表的專欄文章">
   <div class="wrap">

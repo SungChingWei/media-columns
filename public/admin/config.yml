@@ -28,6 +28,7 @@ collections:
       - { label: 摘要, name: summary, widget: text, hint: "約 50～100 字，會顯示在列表與分享卡片" }
       - { label: 封面圖, name: cover, widget: image, required: false, hint: "建議 1200×630" }
       - { label: 設為精選, name: featured, widget: boolean, default: false, required: false }
+      - { label: 排序, name: order, widget: number, value_type: int, required: false, hint: "數字越小越前面（1 排最前）。留空的文章排在有編號的後面，依日期由新到舊" }
       - { label: 標籤, name: tags, widget: list, required: false }
       - { label: 簡報（YouTube 影片）, name: videoId, widget: string, required: false, hint: "貼上 YouTube 影片網址或 ID" }
       - { label: 語音, name: audioUrl, widget: string, required: false, hint: "貼上 Spotify、Apple Podcasts、SoundCloud、YouTube 或 mp3 檔的網址" }

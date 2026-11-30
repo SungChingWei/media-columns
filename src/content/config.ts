@@ -10,6 +10,7 @@ const articles = defineCollection({
     originalUrl: z.union([z.string().url(), z.literal('')]).optional(),
     summary: z.string(),
     cover: z.string().optional(),
+    order: z.union([z.number(), z.literal('')]).nullish(),
     featured: z.boolean().nullish().transform((v) => v ?? false),
     tags: z.array(z.string()).nullish().transform((v) => v ?? []),
     videoId: z.string().optional(),

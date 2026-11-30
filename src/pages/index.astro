@@ -4,9 +4,9 @@ import ArticleCard from '../components/ArticleCard.astro';
 import YouTube from '../components/YouTube.astro';
 import AudioPlayer from '../components/AudioPlayer.astro';
 import { getCollection } from 'astro:content';
-import { SITE, u, CATEGORIES } from '../config';
+import { SITE, u, CATEGORIES, byOrder } from '../config';
 
-const all = (await getCollection('articles')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const all = (await getCollection('articles')).sort(byOrder);
 const videos = all.filter((p) => p.data.videoId).slice(0, 3);
 const shorts = all.flatMap((p) => p.data.shortIds.map((id) => ({ id, post: p }))).slice(0, 10);
 const audios = all.filter((p) => p.data.audioUrl).slice(0, 3);
@@ -40,9 +40,10 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
         {CATEGORIES.map((c) => <button data-filter={c.label}>{c.label}</button>)}
       </div>
       <div class="grid">
-        {all.map((p) => <div data-cat={p.data.category}><ArticleCard post={p} /></div>)}
+        {all.map((p, i) => <div data-cat={p.data.category} hidden={i >= 9}><ArticleCard post={p} /></div>)}
       </div>
       {all.length === 0 && <p class="empty">還沒有文章。</p>}
+      <div class="more-wrap"><button id="more" class="btn ghost" type="button" hidden={all.length <= 9}>看更多</button></div>
     </section>
 
     {videos.length > 0 && (
@@ -104,15 +105,29 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
 </Base>
 
 <script>
+  const PAGE = 9;
+  let filter = 'all';
+  let shown = PAGE;
   const btns = document.querySelectorAll<HTMLElement>('.filters [data-filter]');
-  const items = document.querySelectorAll<HTMLElement>('[data-cat]');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-cat]'));
+  const more = document.getElementById('more');
   const title = document.getElementById('art-title');
+
+  function render() {
+    const list = items.filter((i) => filter === 'all' || i.dataset.cat === filter);
+    items.forEach((i) => { i.hidden = true; });
+    list.forEach((i, n) => { i.hidden = n >= shown; });
+    if (more) more.hidden = list.length <= shown;
+    if (title) title.textContent = filter === 'all' ? '全部文章' : `${filter}文章`;
+  }
+
   btns.forEach((b) =>
     b.addEventListener('click', () => {
-      const f = b.dataset.filter;
+      filter = b.dataset.filter || 'all';
+      shown = PAGE;
       btns.forEach((x) => x.classList.toggle('on', x === b));
-      items.forEach((i) => { i.hidden = f !== 'all' && i.dataset.cat !== f; });
-      if (title) title.textContent = f === 'all' ? '全部文章' : `${f}文章`;
+      render();
     })
   );
+  more?.addEventListener('click', () => { shown += PAGE; render(); });
 </script>

@@ -19,3 +19,11 @@ export const CATEGORIES = [
   { slug: 'education', label: '教育' },
   { slug: 'current', label: '時事' },
 ] as const;
+
+// 手動排序：order 數字越小越前面；沒填的排在後面，再依日期由新到舊
+export const byOrder = (a: any, b: any) => {
+  const ao = typeof a.data.order === 'number' ? a.data.order : Infinity;
+  const bo = typeof b.data.order === 'number' ? b.data.order : Infinity;
+  if (ao !== bo) return ao - bo;
+  return b.data.date.valueOf() - a.data.date.valueOf();
+};
