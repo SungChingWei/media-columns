@@ -113,3 +113,6 @@ nav a{display:inline-flex;align-items:center;gap:6px}
   .hero .btns{flex-wrap:nowrap;gap:8px}
   .hero .btn{padding:9px 14px;font-size:.92rem;white-space:nowrap}
 }
+.media-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.card a.tag{position:relative;z-index:2;cursor:pointer}
+.card a.tag:hover{text-decoration:none;filter:brightness(1.12);transform:translateY(-1px)}
