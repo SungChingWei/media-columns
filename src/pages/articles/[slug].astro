@@ -41,7 +41,7 @@ const d = post.data;
     {d.clipIds.length > 0 && (
       <section class="block">
         <div class="sec-head"><h2>10"短片</h2></div>
-        <div class="vgrid">{d.clipIds.map((s) => <div><YouTube id={s} title={d.title} /></div>)}</div>
+        <div class="shorts-row">{d.clipIds.map((s) => <div><YouTube id={s} short title={d.title} /></div>)}</div>
       </section>
     )}
     {d.shortIds.length > 0 && (

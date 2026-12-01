@@ -11,10 +11,10 @@ const clips = (await getCollection('articles'))
 <Base title={'10"短片'} description="10 秒短片">
   <div class="wrap">
     <div class="page-title"><h1>10"短片</h1></div>
-    <div class="vgrid">
+    <div class="shorts-grid">
       {clips.map((s) => (
         <div>
-          <YouTube id={s.id} title={s.post.data.title} />
+          <YouTube id={s.id} short title={s.post.data.title} />
           <div class="cap">
             <a href={u(`/articles/${s.post.slug}`)}><strong>{s.post.data.title}</strong></a><br />
             <span class="meta">{s.post.data.category}・{fmt(s.post.data.date)}</span>
