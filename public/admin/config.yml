@@ -31,7 +31,7 @@ collections:
       - { label: 排序, name: order, widget: number, value_type: int, required: false, hint: "數字越小越前面（1 排最前）。留空的文章排在有編號的後面，依日期由新到舊" }
       - { label: 標籤, name: tags, widget: list, required: false }
       - { label: 簡報（YouTube 影片）, name: videoId, widget: string, required: false, hint: "貼上 YouTube 影片網址或 ID" }
-      - { label: Podcast, name: audioUrl, widget: string, required: false, hint: "貼上 Spotify、Apple Podcasts、SoundCloud、YouTube 或 mp3 檔的網址" }
+      - { label: Podcasts, name: audioUrl, widget: string, required: false, hint: "貼上 Spotify、Apple Podcasts、SoundCloud、YouTube 或 mp3 檔的網址" }
       - { label: '60"短片清單', name: shortIds, widget: list, required: false, hint: "每筆貼上 Shorts 網址或 ID" }
       - { label: '10"短片清單', name: clipIds, widget: list, required: false, hint: "每筆貼上 YouTube 短影片網址或 ID（直式 9:16）" }
       - { label: 文章原文, name: body, widget: markdown }

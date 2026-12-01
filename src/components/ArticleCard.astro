@@ -19,7 +19,7 @@ const short = (x: string) => `https://www.youtube.com/shorts/${ytId(x)}`;
     {(d.videoId || d.audioUrl || d.shortIds.length > 0 || d.clipIds.length > 0) && (
       <div class="media-tags">
         {d.videoId && <a class="tag hot" href={watch(d.videoId)} target="_blank" rel="noopener" title="在 YouTube 觀看">▶ 簡報</a>}
-        {d.audioUrl && <a class="tag hot" href={d.audioUrl} target="_blank" rel="noopener" title="收聽 Podcast">Podcast</a>}
+        {d.audioUrl && <a class="tag hot" href={d.audioUrl} target="_blank" rel="noopener" title="收聽 Podcasts">Podcasts</a>}
         {d.shortIds.length > 0 && <a class="tag hot" href={short(d.shortIds[0])} target="_blank" rel="noopener" title="在 YouTube 觀看">60"短片</a>}
         {d.clipIds.length > 0 && <a class="tag hot" href={watch(d.clipIds[0])} target="_blank" rel="noopener" title="在 YouTube 觀看">10"短片</a>}
       </div>
