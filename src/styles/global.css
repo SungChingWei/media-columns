@@ -124,3 +124,4 @@ nav a{display:inline-flex;align-items:center;gap:6px}
 .list-line{flex:1}
 .list-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:700px){.list-tags{display:none}}
+.filters-row .search{flex:0 1 300px;min-width:200px;margin:12px 0 24px;padding-top:8px;padding-bottom:8px}

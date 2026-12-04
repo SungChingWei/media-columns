@@ -44,12 +44,14 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
         <button class="on" data-filter="all">全部</button>
         {CATEGORIES.map((c) => <button data-filter={c.label}>{c.label}</button>)}
       </div>
+        <input id="hq" class="search" type="search" placeholder="搜尋標題或標籤…" aria-label="搜尋文章標題或標籤" autocomplete="off" />
         <button id="more" class="more-link" type="button" hidden={all.length <= 6}>更多文章 →</button>
       </div>
       <div class="grid">
-        {all.map((p, i) => <div data-cat={p.data.category} hidden={i >= 6}><ArticleCard post={p} /></div>)}
+        {all.map((p, i) => <div data-cat={p.data.category} data-search={[p.data.title, ...p.data.tags].join(' ').toLowerCase()} hidden={i >= 6}><ArticleCard post={p} /></div>)}
       </div>
       {all.length === 0 && <p class="empty">還沒有文章。</p>}
+      <p id="hnone" class="empty" hidden>找不到符合的文章，換個關鍵字試試。</p>
     </section>
 
     {videos.length > 0 && (
@@ -114,16 +116,27 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
   const PAGE = 6;
   let filter = 'all';
   let shown = PAGE;
+  let query = '';
+  let composing = false;
   const btns = document.querySelectorAll<HTMLElement>('.filters [data-filter]');
   const items = Array.from(document.querySelectorAll<HTMLElement>('[data-cat]'));
   const more = document.getElementById('more');
   const title = document.getElementById('art-title');
+  const input = document.getElementById('hq') as HTMLInputElement | null;
+  const none = document.getElementById('hnone');
 
   function render() {
-    const list = items.filter((i) => filter === 'all' || i.dataset.cat === filter);
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const searching = terms.length > 0;
+    const list = items.filter(
+      (i) =>
+        (filter === 'all' || i.dataset.cat === filter) &&
+        terms.every((t) => (i.dataset.search || '').includes(t))
+    );
     items.forEach((i) => { i.hidden = true; });
-    list.forEach((i, n) => { i.hidden = n >= shown; });
-    if (more) more.hidden = list.length <= shown;
+    list.forEach((i, n) => { i.hidden = !searching && n >= shown; });
+    if (more) more.hidden = searching || list.length <= shown;
+    if (none) none.hidden = !searching || list.length > 0;
     if (title) title.textContent = filter === 'all' ? '全部文章' : `${filter}文章`;
   }
 
@@ -135,4 +148,7 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
     })
   );
   more?.addEventListener('click', () => { shown = Infinity; render(); });
+  input?.addEventListener('compositionstart', () => { composing = true; });
+  input?.addEventListener('compositionend', () => { composing = false; query = input.value; render(); });
+  input?.addEventListener('input', () => { if (!composing) { query = input.value; render(); } });
 </script>
