@@ -6,19 +6,47 @@ import { u, byOrder } from '../config';
 const all = (await getCollection('articles')).sort(byOrder);
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
-<Base title="文章列表" description="所有已發表文章的列表，點選即可閱讀">
+<Base title="文章列表" description="所有已發表文章的列表，可用標題或標籤搜尋">
   <div class="wrap">
-    <div class="page-title"><h1>文章列表</h1></div>
+    <div class="page-title with-search">
+      <h1>文章列表</h1>
+      <input id="q" class="search" type="search" placeholder="搜尋標題或標籤…" aria-label="搜尋文章標題或標籤" autocomplete="off" />
+    </div>
     <div class="list">
       {all.map((p) => (
-        <a class="list-row" href={u(`/articles/${p.slug}`)}>
+        <a class="list-row" href={u(`/articles/${p.slug}`)} data-search={[p.data.title, ...p.data.tags].join(' ').toLowerCase()}>
           <span class="list-thumb">
             {p.data.cover ? <img src={p.data.cover} alt="" loading="lazy" /> : <span>{p.data.outlet.slice(0, 2)}</span>}
           </span>
           <span class="list-line">{iso(p.data.date)}｜{p.data.outlet}｜{p.data.title}</span>
+          {p.data.tags.length > 0 && (
+            <span class="list-tags">{p.data.tags.map((t) => <span class="tag">#{t}</span>)}</span>
+          )}
         </a>
       ))}
     </div>
     {all.length === 0 && <p class="empty">還沒有文章。</p>}
+    <p id="none" class="empty" hidden>找不到符合的文章，換個關鍵字試試。</p>
   </div>
 </Base>
+<script>
+  const input = document.getElementById('q') as HTMLInputElement | null;
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('.list-row'));
+  const none = document.getElementById('none');
+  let composing = false;
+
+  function run() {
+    const terms = (input?.value || '').toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    rows.forEach((r) => {
+      const ok = terms.every((t) => (r.dataset.search || '').includes(t));
+      r.hidden = !ok;
+      if (ok) n++;
+    });
+    if (none) none.hidden = n > 0;
+  }
+
+  input?.addEventListener('compositionstart', () => { composing = true; });
+  input?.addEventListener('compositionend', () => { composing = false; run(); });
+  input?.addEventListener('input', () => { if (!composing) run(); });
+</script>
