@@ -7,6 +7,7 @@ const vid = ytId(id);
   <img src={`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`} alt="" loading="lazy" />
   <button type="button" aria-label={title}>▶</button>
 </div>
+<a class="yt-open" href={short ? `https://www.youtube.com/shorts/${vid}` : `https://www.youtube.com/watch?v=${vid}`} target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>
 <script>
   document.addEventListener('click', (e) => {
     const el = (e.target as HTMLElement).closest('.yt') as HTMLElement | null;

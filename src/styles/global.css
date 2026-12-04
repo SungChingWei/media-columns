@@ -125,3 +125,5 @@ nav a{display:inline-flex;align-items:center;gap:6px}
 .list-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:700px){.list-tags{display:none}}
 .filters-row .search{flex:0 1 300px;min-width:200px;margin:12px 0 24px;padding-top:8px;padding-bottom:8px}
+.tag.outlet{background:transparent;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent)}
+.yt-open{display:inline-block;margin-top:6px;font-size:.85rem}
