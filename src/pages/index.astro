@@ -70,7 +70,7 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
 
     {audios.length > 0 && (
       <section class="block">
-        <div class="sec-head"><h2>最新語音</h2><a href={u('/audio')}>更多語音 →</a></div>
+        <div class="sec-head"><h2>最新Podcast</h2><a href={u('/audio')}>更多Podcast →</a></div>
         <div class="vgrid">
           {audios.map((p) => (
             <div>

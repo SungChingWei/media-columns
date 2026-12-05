@@ -8,9 +8,9 @@ const audios = (await getCollection('articles'))
   .filter((p) => p.data.audioUrl)
   .sort(byOrder);
 ---
-<Base title="語音" description="文章對應的語音內容">
+<Base title="Podcast" description="文章對應的 Podcast">
   <div class="wrap">
-    <div class="page-title"><h1>語音</h1></div>
+    <div class="page-title"><h1>Podcast</h1></div>
     <div class="vgrid">
       {audios.map((p) => (
         <div>
@@ -22,6 +22,6 @@ const audios = (await getCollection('articles'))
         </div>
       ))}
     </div>
-    {audios.length === 0 && <p class="empty">還沒有語音。</p>}
+    {audios.length === 0 && <p class="empty">還沒有 Podcast。</p>}
   </div>
 </Base>
