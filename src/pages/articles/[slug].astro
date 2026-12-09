@@ -32,6 +32,11 @@ const d = post.data;
         <YouTube id={d.videoId} title={d.title} />
       </section>
     )}
+    {!d.videoId && d.cover && (
+      <section class="block">
+        <img class="hero-img" src={d.cover} alt={d.title} />
+      </section>
+    )}
     {d.audioUrl && (
       <section class="block">
         <div class="sec-head"><h2>語音</h2></div>
