@@ -7,7 +7,7 @@ const articles = defineCollection({
     date: z.coerce.date(),
     category: z.enum(['教育', '時事']).default('教育'),
     outlet: z.string(),
-    originalUrl: z.union([z.string().url(), z.literal('')]).optional(),
+    originalUrl: z.string().optional(),
     summary: z.string(),
     cover: z.string().optional(),
     order: z.union([z.number(), z.literal('')]).nullish(),

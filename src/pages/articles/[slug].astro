@@ -12,6 +12,8 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await post.render();
 const d = post.data;
+const rawUrl = (d.originalUrl || '').trim();
+const origin = /^https?:\/\//i.test(rawUrl) ? rawUrl : /^[^\s]+\.[^\s]+$/.test(rawUrl) ? `https://${rawUrl}` : '';
 ---
 <Base title={d.title} description={d.summary} image={d.cover} type="article">
   <article class="article">
@@ -23,8 +25,8 @@ const d = post.data;
     </div>
     <h1>{d.title}</h1>
     <p class="lead">{d.summary}</p>
-    {d.originalUrl && (
-      <div class="origin">原刊登於 {d.outlet}：<a href={d.originalUrl} target="_blank" rel="noopener">閱讀原文連結 ↗</a></div>
+    {origin && (
+      <div class="origin">原刊登於 {d.outlet}：<a href={origin} target="_blank" rel="noopener">閱讀原文連結 ↗</a></div>
     )}
     {d.videoId && (
       <section class="block">
