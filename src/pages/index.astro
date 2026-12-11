@@ -8,9 +8,9 @@ import { SITE, u, CATEGORIES, byOrder } from '../config';
 
 const all = (await getCollection('articles')).sort(byOrder);
 const videos = all.filter((p) => p.data.videoId).slice(0, 3);
-const shorts = all.flatMap((p) => p.data.shortIds.map((id) => ({ id, post: p }))).slice(0, 10);
+const shorts = all.flatMap((p) => p.data.shortIds.map((id) => ({ id, post: p }))).slice(0, 4);
 const audios = all.filter((p) => p.data.audioUrl).slice(0, 3);
-const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).slice(0, 3);
+const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).slice(0, 4);
 ---
 <Base>
   <div class="wrap">
@@ -85,7 +85,7 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
     {shorts.length > 0 && (
       <section class="block">
         <div class="sec-head"><h2>60"短片</h2><a href={u('/shorts')}>更多 →</a></div>
-        <div class="shorts-row">
+        <div class="shorts-4">
           {shorts.map((s) => (
             <div>
               <YouTube id={s.id} short title={s.post.data.title} />
@@ -99,7 +99,7 @@ const clips = all.flatMap((p) => p.data.clipIds.map((id) => ({ id, post: p }))).
     {clips.length > 0 && (
       <section class="block">
         <div class="sec-head"><h2>10"短片</h2><a href={u('/clips')}>更多 →</a></div>
-        <div class="shorts-row">
+        <div class="shorts-4">
           {clips.map((s) => (
             <div>
               <YouTube id={s.id} short title={s.post.data.title} />
