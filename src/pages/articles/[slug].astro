@@ -45,6 +45,7 @@ const origin = /^https?:\/\//i.test(rawUrl) ? rawUrl : /^[^\s]+\.[^\s]+$/.test(r
         <AudioPlayer url={d.audioUrl} />
       </section>
     )}
+    <div class="media-pair">
     {d.clipIds.length > 0 && (
       <section class="block">
         <div class="sec-head"><h2>10"短片</h2></div>
@@ -57,6 +58,7 @@ const origin = /^https?:\/\//i.test(rawUrl) ? rawUrl : /^[^\s]+\.[^\s]+$/.test(r
         <div class="shorts-row">{d.shortIds.map((s) => <div><YouTube id={s} short title={d.title} /></div>)}</div>
       </section>
     )}
+    </div>
     <section class="block">
       <div class="sec-head"><h2>文章全文</h2></div>
       <div class="prose"><Content /></div>
