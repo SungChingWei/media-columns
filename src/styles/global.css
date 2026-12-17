@@ -134,3 +134,5 @@ nav a{display:inline-flex;align-items:center;gap:6px}
   .media-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}
   .media-pair:has(> :only-child){grid-template-columns:minmax(0,1fr)}
 }
+.cap>a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:3em}
+.cap>br{display:none}
