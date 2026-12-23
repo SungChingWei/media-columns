@@ -27,3 +27,7 @@ export const byOrder = (a: any, b: any) => {
   if (ao !== bo) return ao - bo;
   return b.data.date.valueOf() - a.data.date.valueOf();
 };
+
+// 讀者計數器：到 goatcounter.com 註冊後，把你的網站代碼填在引號內（例如 'sungchingwei'）。
+// 留空時，網頁底端不會顯示計數器。
+export const GOATCOUNTER = 'sungchingwei';

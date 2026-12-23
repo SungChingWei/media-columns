@@ -35,3 +35,12 @@ collections:
       - { label: '60"短片清單', name: shortIds, widget: list, required: false, hint: "每筆貼上 Shorts 網址或 ID" }
       - { label: '10"短片清單', name: clipIds, widget: list, required: false, hint: "每筆貼上 YouTube 短影片網址或 ID（直式 9:16）" }
       - { label: 文章原文, name: body, widget: markdown }
+
+  - name: settings
+    label: 網站設定
+    files:
+      - name: counter
+        label: 點閱次數
+        file: src/data/settings.json
+        fields:
+          - { label: 起始點閱次數, name: counterStart, widget: number, value_type: int, default: 0, required: false, hint: "網頁底端「點閱次數」的起始值，系統統計的人數會加在這個數字上。填 0 代表從 0 開始。" }

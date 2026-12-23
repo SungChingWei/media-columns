@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { SITE, u } from '../config';
+import { SITE, u, GOATCOUNTER } from '../config';
+import settings from '../data/settings.json';
 
 interface Props { title?: string; description?: string; image?: string; type?: string }
 const { title, description = SITE.description, image, type = 'website' } = Astro.props;
@@ -8,6 +9,7 @@ const fullTitle = title ? `${title}｜${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 const path = Astro.url.pathname;
+const counterStart = Number(settings.counterStart) || 0;
 const nav = [['教育文章', '/category/education'], ['時事文章', '/category/current'], ['看簡報', '/videos'], ['Podcast', '/audio'], ['60"短片', '/shorts'], ['10"短片', '/clips'], ['文章列表', '/list']];
 ---
 <!doctype html>
@@ -31,6 +33,7 @@ const nav = [['教育文章', '/category/education'], ['時事文章', '/categor
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  {GOATCOUNTER && <script is:inline data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>}
 </head>
 <body>
   <header class="site-header">
@@ -50,7 +53,33 @@ const nav = [['教育文章', '/category/education'], ['時事文章', '/categor
   </header>
   <main><slot /></main>
   <footer>
-    <div class="wrap">© {new Date().getFullYear()} {SITE.title}　文章原刊登於各媒體，此處為作者自行收錄。</div>
+    <div class="wrap">
+      {GOATCOUNTER && (
+        <div class="reader-counter" data-code={GOATCOUNTER} data-start={counterStart}>
+          點閱次數：<b data-k="total">–</b>
+        </div>
+      )}
+      <div>© {new Date().getFullYear()} {SITE.title}　文章原刊登於各媒體，此處為作者自行收錄。</div>
+    </div>
   </footer>
+  <script>
+    const box = document.querySelector<HTMLElement>('.reader-counter');
+    if (box) {
+      const start = Number(box.dataset.start || 0);
+      const el = box.querySelector<HTMLElement>('[data-k="total"]');
+      fetch(`https://${box.dataset.code}.goatcounter.com/counter/TOTAL.json`)
+        .then((r) => {
+          if (!r.ok) throw new Error(String(r.status));
+          return r.json();
+        })
+        .then((j) => {
+          const n = parseInt(String(j.count).replace(/\D/g, ''), 10) || 0;
+          if (el) el.textContent = (n + start).toLocaleString('en-US');
+        })
+        .catch(() => {
+          if (el) el.textContent = '–';
+        });
+    }
+  </script>
 </body>
 </html>
