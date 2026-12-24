@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, u, GOATCOUNTER } from '../config';
+import { SITE, u, GOATCOUNTER, SUPABASE_URL, SUPABASE_KEY } from '../config';
 import settings from '../data/settings.json';
 
 interface Props { title?: string; description?: string; image?: string; type?: string }
@@ -40,8 +40,8 @@ const nav = [['教育文章', '/category/education'], ['時事文章', '/categor
     <div class="wrap bar">
       <div class="brand-wrap">
         <a class="brand" href={u('/')}>{SITE.title}</a>
-        {GOATCOUNTER && (
-          <span class="reader-counter" data-code={GOATCOUNTER} data-start={counterStart}>
+        {(GOATCOUNTER || SUPABASE_URL) && (
+          <span class="reader-counter" data-code={GOATCOUNTER} data-start={counterStart} data-sb-url={SUPABASE_URL} data-sb-key={SUPABASE_KEY}>
             點閱次數：<b data-k="total">–</b>
           </span>
         )}
@@ -69,18 +69,35 @@ const nav = [['教育文章', '/category/education'], ['時事文章', '/categor
     if (box) {
       const start = Number(box.dataset.start || 0);
       const el = box.querySelector<HTMLElement>('[data-k="total"]');
-      fetch(`https://${box.dataset.code}.goatcounter.com/counter/TOTAL.json`)
-        .then((r) => {
-          if (!r.ok) throw new Error(String(r.status));
-          return r.json();
-        })
-        .then((j) => {
-          const n = parseInt(String(j.count).replace(/\D/g, ''), 10) || 0;
-          if (el) el.textContent = (n + start).toLocaleString('en-US');
-        })
-        .catch(() => {
-          if (el) el.textContent = '–';
-        });
+      const show = (n: number) => { if (el) el.textContent = (n + start).toLocaleString('en-US'); };
+      const fail = () => { if (el) el.textContent = '–'; };
+      const sbUrl = box.dataset.sbUrl;
+      const sbKey = box.dataset.sbKey;
+
+      if (sbUrl && sbKey) {
+        // 即時計數：每次載入頁面 +1（若此瀏覽器設定了 noCount，則只讀取不加）
+        let skip = false;
+        try { skip = !!localStorage.getItem('noCount'); } catch {}
+        const fn = skip ? 'get_counter' : 'hit_counter';
+        const headers: Record<string, string> = { apikey: sbKey, 'Content-Type': 'application/json' };
+        if (sbKey.startsWith('eyJ')) headers.Authorization = `Bearer ${sbKey}`;
+        fetch(`${sbUrl.replace(/\/$/, '')}/rest/v1/rpc/${fn}`, { method: 'POST', headers, body: '{}' })
+          .then((r) => {
+            if (!r.ok) throw new Error(String(r.status));
+            return r.json();
+          })
+          .then((v) => show(Number(v) || 0))
+          .catch(fail);
+      } else {
+        // 備用：GoatCounter（最多延遲 4 小時）
+        fetch(`https://${box.dataset.code}.goatcounter.com/counter/TOTAL.json`)
+          .then((r) => {
+            if (!r.ok) throw new Error(String(r.status));
+            return r.json();
+          })
+          .then((j) => show(parseInt(String(j.count).replace(/\D/g, ''), 10) || 0))
+          .catch(fail);
+      }
     }
   </script>
 </body>

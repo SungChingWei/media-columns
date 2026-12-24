@@ -31,3 +31,8 @@ export const byOrder = (a: any, b: any) => {
 // 讀者計數器：到 goatcounter.com 註冊後，把你的網站代碼填在引號內（例如 'sungchingwei'）。
 // 留空時，網頁底端不會顯示計數器。
 export const GOATCOUNTER = 'sungchingwei';
+
+// 即時點閱計數（Supabase）：建好專案後，把「Project URL」與「anon public / publishable key」填在引號內。
+// 兩個都有填，網頁上的點閱次數就會即時更新；留空則改用 GoatCounter（最多延遲 4 小時）。
+export const SUPABASE_URL = 'https://dntzsabdeybcuzkogmci.supabase.co';
+export const SUPABASE_KEY = 'sb_publishable_kyl-xwnVj_9rY2u_X6omAg_nay9Iyyc';
